@@ -213,6 +213,9 @@ namespace ECommerceBackend.Migrations
                     b.Property<int>("Stock")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("Tags")
+                        .HasColumnType("TEXT");
+
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("TEXT");
 
@@ -342,7 +345,7 @@ namespace ECommerceBackend.Migrations
                             Email = "admin@ecommerce.com",
                             FirstName = "Admin",
                             LastName = "User",
-                            PasswordHash = "$2a$11$eDvNwVCc.1hRVZdjF6TVgurPH/pfZLvCe8GjS08LHtb7ZrV2Zy0AS",
+                            PasswordHash = "$2a$11$bhgB59zsxo09quVzyaazs.6tCR.zqr9pbMhvynpoBCKyyKlTcHruS",
                             Role = "Admin"
                         });
                 });

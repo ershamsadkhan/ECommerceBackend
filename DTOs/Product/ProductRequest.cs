@@ -24,6 +24,9 @@ public class ProductRequest
     [MaxLength(50)]
     public string? SKU { get; set; }
 
+    /// <summary>Comma-separated tags e.g. "wireless,audio,sale"</summary>
+    public List<string>? Tags { get; set; }
+
     [Required]
     public int CategoryId { get; set; }
 }

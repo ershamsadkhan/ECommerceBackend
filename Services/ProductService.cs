@@ -27,7 +27,7 @@ public class ProductService : IProductService
             query = query.Where(p => p.CategoryId == categoryId.Value);
 
         if (!string.IsNullOrWhiteSpace(search))
-            query = query.Where(p => p.Name.Contains(search) || p.Description.Contains(search));
+            query = query.Where(p => p.Name.Contains(search) || p.Description.Contains(search) || (p.Tags != null && p.Tags.Contains(search)));
 
         return await query
             .OrderBy(p => p.Name)
@@ -59,6 +59,7 @@ public class ProductService : IProductService
             Stock = request.Stock,
             ImageUrl = request.ImageUrl,
             SKU = request.SKU,
+            Tags = request.Tags != null ? string.Join(",", request.Tags) : null,
             CategoryId = request.CategoryId
         };
 
@@ -83,6 +84,7 @@ public class ProductService : IProductService
         product.Stock = request.Stock;
         product.ImageUrl = request.ImageUrl;
         product.SKU = request.SKU;
+        product.Tags = request.Tags != null ? string.Join(",", request.Tags) : null;
         product.CategoryId = request.CategoryId;
         product.UpdatedAt = DateTime.UtcNow;
 
@@ -212,6 +214,9 @@ public class ProductService : IProductService
         Stock = p.Stock,
         ImageUrl = p.ImageUrl,
         SKU = p.SKU,
+        Tags = string.IsNullOrWhiteSpace(p.Tags)
+            ? new List<string>()
+            : p.Tags.Split(',', StringSplitOptions.RemoveEmptyEntries).ToList(),
         IsActive = p.IsActive,
         CategoryId = p.CategoryId,
         CategoryName = p.Category?.Name ?? string.Empty,

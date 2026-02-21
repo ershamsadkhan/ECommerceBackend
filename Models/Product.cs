@@ -9,6 +9,8 @@ public class Product
     public int Stock { get; set; }
     public string? ImageUrl { get; set; }
     public string? SKU { get; set; }
+    /// <summary>Comma-separated tags e.g. "wireless,audio,sale"</summary>
+    public string? Tags { get; set; }
     public bool IsActive { get; set; } = true;
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
